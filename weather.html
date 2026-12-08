@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 350px;
+            margin: auto;
+        }
+
+        input, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+        }
+
+        #divEle {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+        <p>Check weather in your city</p>
+
+        <input type="text" name="" id="weatherInp" placeholder="City">
+        <button onclick="showWeather()">Show weather</button>
+        <div id="divEle"></div>
+    </div>
+    <script>
+        function showWeather() {
+            let weatherInp = document.querySelector("#weatherInp").value
+            let api = fetch(`https://goweather.xyz/v2/weather/${weatherInp}`)
+            let resWeather = document.querySelector("#divEle")
+            // converting from response to JSON
+            api.then((response) => {
+                // let responceJson = responce.json()
+                // console.log(responceJson)
+                return response.json()
+            }).then((Data) => {
+                console.log(`Weather of ${weatherInp}`, Data.temperature)
+                console.log(Data)
+                resWeather.innerHTML = `
+                    <h1>Weather of ${weatherInp}</h1>
+                    <h2>Temperature ${Data.temperature}</h2>
+                `
+            }).catch((err) => {
+                console.log(err)
+            })
+        }
+    </script>
+</body>
+</html>
